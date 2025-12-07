@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- WellNet Colors -->
+    <color name="primary">#667eea</color>
+    <color name="primary_dark">#5568d3</color>
+    <color name="secondary">#764ba2</color>
+    <color name="accent">#10b981</color>
+    <color name="splash_background">#E8DCC4</color>
+    <color name="splash_icon_bg">#E8DCC4</color>
+
+    <!-- Background -->
+    <color name="background">#F9FAFB</color>
+</resources>

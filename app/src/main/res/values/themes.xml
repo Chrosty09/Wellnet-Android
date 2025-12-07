@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/values/themes.xml -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme -->
+    <style name="Base.Theme.WellNet" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
+    <style name="Theme.WellNet" parent="Base.Theme.WellNet" />
+
+    <!-- Splash Screen Theme (Android 12+) -->
+    <style name="Theme.WellNet.Starting" parent="Theme.SplashScreen">
+        <!-- Color de fondo del splash -->
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+
+        <!-- Ícono del splash (tu logo W) -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+
+        <!-- Color de fondo del ícono (mismo que el fondo para seamless) -->
+        <item name="windowSplashScreenIconBackgroundColor">@color/splash_icon_bg</item>
+
+        <!-- Duración de la animación -->
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+
+        <!-- Tema después del splash -->
+        <item name="postSplashScreenTheme">@style/Theme.WellNet</item>
+    </style>
+</resources>
