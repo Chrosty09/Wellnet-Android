@@ -67,6 +67,9 @@ dependencies {
     // SplashScreen API (Android 12+)
     implementation("androidx.core:core-splashscreen:1.0.1")
 
+    // Chrome Custom Tabs (para OAuth)
+    implementation("androidx.browser:browser:1.8.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

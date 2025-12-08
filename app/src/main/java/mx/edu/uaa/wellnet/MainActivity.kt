@@ -11,9 +11,11 @@ import android.view.View
 import android.webkit.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import mx.edu.uaa.wellnet.databinding.ActivityMainBinding
+import androidx.browser.customtabs.CustomTabsIntent
 
 class MainActivity : AppCompatActivity() {
 
@@ -40,8 +42,26 @@ class MainActivity : AppCompatActivity() {
         setupWebView()
         setupSwipeRefresh()
 
+        handleOAuthCallback(intent)
+
         // Cargar URL
         binding.webView.loadUrl(BASE_URL)
+    }
+
+    // ✅ Agregar esta función
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleOAuthCallback(intent)
+    }
+
+    private fun handleOAuthCallback(intent: Intent?) {
+        intent?.data?.let { uri ->
+            // Si viene de Google OAuth callback
+            if (uri.path?.contains("/auth/google/callback") == true) {
+                // Cargar la URL en el WebView
+                binding.webView.loadUrl(uri.toString())
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -102,9 +122,17 @@ class MainActivity : AppCompatActivity() {
                 ): Boolean {
                     val url = request?.url.toString()
 
+                    // ✅ Si es Google OAuth, abrir en Chrome Custom Tabs
+                    if (url.contains("accounts.google.com") ||
+                        url.contains("oauth2") ||
+                        url.contains("auth/google")) {
+                        openInCustomTab(url)
+                        return true
+                    }
+
                     // Permitir navegación dentro del dominio de WellNet
                     if (url.contains(DOMAIN)) {
-                        return false // Dejar que WebView maneje la URL
+                        return false
                     }
 
                     // URLs externas abrir en navegador
@@ -202,6 +230,45 @@ class MainActivity : AppCompatActivity() {
             )
             setOnRefreshListener {
                 binding.webView.reload()
+            }
+        }
+    }
+
+    /**
+     * Abre URL en Chrome Custom Tab (para OAuth y links externos)
+     */
+    private fun openInCustomTab(url: String) {
+        try {
+            // Configuración de colores
+            val colorScheme = CustomTabColorSchemeParams.Builder()
+                .setToolbarColor(getColor(R.color.primary))
+                .setSecondaryToolbarColor(getColor(R.color.primary_dark))
+                .build()
+
+            // Builder del Custom Tab
+            val customTabsIntent = CustomTabsIntent.Builder()
+                .setDefaultColorSchemeParams(colorScheme)
+                .setShowTitle(true)
+                .setShareState(CustomTabsIntent.SHARE_STATE_ON)
+                .setStartAnimations(this, android.R.anim.slide_in_left, android.R.anim.slide_out_right)
+                .setExitAnimations(this, android.R.anim.slide_in_left, android.R.anim.slide_out_right)
+                .build()
+
+            // Abrir URL
+            customTabsIntent.launchUrl(this, Uri.parse(url))
+
+        } catch (e: Exception) {
+            // Fallback: navegador del sistema
+            try {
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).also {
+                    startActivity(it)
+                }
+            } catch (ex: Exception) {
+                AlertDialog.Builder(this)
+                    .setTitle("Error")
+                    .setMessage("No se pudo abrir el enlace")
+                    .setPositiveButton("OK", null)
+                    .show()
             }
         }
     }

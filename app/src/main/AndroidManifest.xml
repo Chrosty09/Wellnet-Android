@@ -34,6 +34,18 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- Tu dominio de callback -->
+                <data
+                    android:scheme="https"
+                    android:host="carlos-vm.tail15f0b5.ts.net"
+                    android:pathPrefix="/auth/google/callback" />
+            </intent-filter>
         </activity>
     </application>
 
